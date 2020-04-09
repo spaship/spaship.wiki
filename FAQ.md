@@ -1,6 +1,44 @@
 # FAQ
+## 1. How to integrate [Red Hat Customer Portal](https://access.redhat.com) chrome framework?
 
-### 1. `head`, `header`, `footer` can not display in the SPA which created by [CRA](https://create-react-app.dev/)
+There has 3 snippets you should use
+
+* head
+* header
+* footer
+
+In order to fetch those snippets by user's language. we also provide the `init` snippet to handle it.
+
+* init.html
+```html
+<!--#if expr="v('HTTP_COOKIE') =~ /rh_locale=(en|ja|ko|zh_CN)/ && $1 =~/(.*)/" -->
+  <!--#set var="locale" value="$0" -->
+<!--#else -->
+  <!--#set var="locale" value="en" -->
+<!--#endif -->
+
+```
+
+Here's the **HTML Template**
+
+```html
+<!DOCTYPE html>
+<html class="no-js nimbus">
+   <head>
+       <!--#include virtual="/.include/init.html" -->
+       <!--#include virtual="/.include/chrome/head/$locale/head.html" -->
+       <!-- put YOUR_HEAD_CONTENT here -->
+   </head>
+   <body>
+      <!--#include virtual="/.include/chrome/header/$locale/header.html" -->
+      <div class="YOUR_APP_NAME_CLASS">
+          <!-- put YOUR_CONTENT_HERE -->
+      </div>
+      <!--#include virtual="/.include/chrome/footer/$locale/footer.html" -->
+   </body>
+</html>
+```
+## 2. `head`, `header`, `footer` can not display in the SPA which created by [CRA](https://create-react-app.dev/)
 
 The [SSI](https://httpd.apache.org/docs/2.4/howto/ssi.html) is using [HTML comment tag](https://www.w3schools.com/tags/tag_comment.asp), All comment tag will be removed when [html-webpack-plugin](https://github.com/jantimon/html-webpack-plugin) is using `production` mode ([source code](https://github.com/facebook/create-react-app/blob/d2f813f8897ffcd2f0b0d2da75d0c44924c92f4d/packages/react-scripts/config/webpack.config.js#L572))
 
