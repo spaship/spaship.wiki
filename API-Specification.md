@@ -61,7 +61,7 @@ paths:
             schema:
               $ref: "#/components/schemas/Application"
       responses:
-        200:
+        201:
           description: successful operation
           content:
             application/json:
@@ -88,20 +88,20 @@ paths:
               properties:
                 name:
                   type: string
-                path: 
+                path:
                   type: string
                 ref:
                   type: string
                 file:
                   type: string
                   format: binary
-              required: 
+              required:
                 - name
                 - path
                 - ref
                 - file
       responses:
-        200:
+        201:
           description: successful operation
           content:
             application/json:
@@ -200,7 +200,7 @@ paths:
             schema:
               $ref: "#/components/schemas/APIKey"
       responses:
-        200:
+        201:
           description: successful operation
           content:
             application/json:
@@ -221,7 +221,7 @@ paths:
       parameters:
         - name: label
           in: path
-          description: Name of application to use
+          description: Label of API Key to use
           required: true
           schema:
             type: string
@@ -251,7 +251,7 @@ components:
           type: string
           format: date
           readOnly: true
-      required: 
+      required:
         - name
         - path
         - ref
@@ -274,7 +274,7 @@ components:
           type: string
           format: date
           readOnly: true
-      required: 
+      required:
         - label
     APIResponse:
       type: object
