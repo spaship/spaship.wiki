@@ -1,4 +1,3 @@
-# FAQ
 ## 1. How to integrate [Red Hat Customer Portal](https://access.redhat.com) chrome framework?
 
 There has 3 snippets you should use
