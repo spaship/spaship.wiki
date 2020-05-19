@@ -8,7 +8,7 @@ There has 3 snippets you should use
 
 In order to fetch those snippets by user's language. we also provide the `init` snippet to handle it.
 
-* init.html
+* init/index.html
 ```html
 <!--#if expr="v('HTTP_COOKIE') =~ /rh_locale=(en|ja|ko|zh_CN)/ && $1 =~/(.*)/" -->
   <!--#set var="locale" value="$0" -->
@@ -24,7 +24,7 @@ Here's the **HTML Template**
 <!DOCTYPE html>
 <html class="no-js nimbus">
    <head>
-       <!--#include virtual="/.include/init.html" -->
+       <!--#include virtual="/.include/init/index.html" -->
        <!--#include virtual="/.include/chrome/head/$locale/head.html" -->
        <!-- put YOUR_HEAD_CONTENT here -->
    </head>
