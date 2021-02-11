@@ -7,7 +7,6 @@ There has 3 snippets you should use
 * footer
 
 
-```
 
 Here's the **HTML Template**
 
