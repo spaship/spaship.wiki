@@ -6,15 +6,6 @@ There has 3 snippets you should use
 * header
 * footer
 
-In order to fetch those snippets by user's language. we also provide the `init` snippet to handle it.
-
-* init/index.html
-```html
-<!--#if expr="v('HTTP_COOKIE') =~ /rh_locale=(en|ja|ko|zh_CN)/ && $1 =~/(.*)/" -->
-  <!--#set var="locale" value="$0" -->
-<!--#else -->
-  <!--#set var="locale" value="en" -->
-<!--#endif -->
 
 ```
 
